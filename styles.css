@@ -307,6 +307,89 @@ section {
   font-size: 0.8rem;
 }
 
+/* -------------- Certifications table (front page) -------------- */
+#certifications {
+  scroll-margin-top: 80px;
+}
+
+table.cert-table {
+  border-collapse: collapse;
+  width: auto;
+}
+
+.cert-table th,
+.cert-table td {
+  background-color: #fff;
+  border: 1px solid black;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cert-table thead th {
+  text-align: center;
+  text-decoration: underline;
+}
+
+.cert-table td:nth-child(3) {
+  text-align: center;
+}
+
+.cert-table a.verify {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.darkmode .cert-table th,
+.darkmode .cert-table td {
+  background-color: #1a1a1a;
+  border-color: white;
+}
+
+/* Phones: each certification becomes its own labeled card */
+@media (max-width: 800px) {
+  .cert-table thead {
+    display: none;
+  }
+
+  .cert-table,
+  .cert-table tbody,
+  .cert-table tr,
+  .cert-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cert-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid black;
+  }
+
+  .cert-table td {
+    border: none;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .cert-table td:last-child {
+    border-bottom: none;
+  }
+
+  .cert-table td:nth-child(3) {
+    text-align: left;
+  }
+
+  .cert-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+  }
+
+  .darkmode .cert-table tr {
+    border-color: white;
+  }
+}
+
 /*****************************    MEDIA QUERIES    *****************************/
 
 /* Desktop only - hide hamburger and show full nav */
@@ -355,10 +438,6 @@ section {
 
   #theme-switcher {
     display: none !important;
-  }
-
-  .mobileOnly {
-    display: none;
   }
 }
 
@@ -422,12 +501,6 @@ section {
   /* Open menu: start the links below the flag and icons */
   .sidebar {
     padding-top: 70px;
-  }
-
-  /* Skills table: hide the Certs column so the table fits the screen */
-  .tables th:nth-child(3),
-  .tables td:nth-child(3) {
-    display: none;
   }
 }
 

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!menuButton || !sideBar) return;
 
   document.addEventListener("click", (e) => {
-    if (sideBar.style.display === "block" && !e.target.closest(".sidebar a")) {
+    if (sideBar.style.display === "block") {
       hideSidebar();
     }
   });
